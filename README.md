@@ -1,5 +1,5 @@
-## INFORMACIÓN  GENERAL ##
-
+# INFORMACIÓN  GENERAL
+  
 **Nombre del Sitio:**  
 Bibliomusicolombia
 
@@ -22,14 +22,13 @@ Jose Luis Montero Laguado
 ## CONTENIDO DEL SITIO WEB ##
 
 **Bibliomusicolombia**  
-│  
 ├── acerca.html  
 ├── generos.html  
 ├── historias.html  
 ├── index.html  
 ├── README.md  
 ├── recursos.html  
-├── **css** 
+├── **css**  
 │   ├── :styles.css  
 ├── **js**  
 │   ├── :main.js  
