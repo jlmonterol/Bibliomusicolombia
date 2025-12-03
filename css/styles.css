@@ -1,9 +1,50 @@
+/* ========================================= */
+/* 1. VARIABLES Y ESTILOS GLOBALES (RESET)   */
+/* ========================================= */
+
+:root {
+  --link: #0066cc;
+  --primary-color: #0077cc;
+  --bg-color: #f5f6fa;
+  --text-color: #333;
+}
+
 body {
   margin: 0;
   font-family: 'Segoe UI', sans-serif;
-  padding-top: 120px;
-  background: #f5f6fa;
+  padding-top: 120px; /* Espacio para el header fijo */
+  background: var(--bg-color);
+  color: var(--text-color);
 }
+
+section {
+  padding: 40px 20px;
+  border-bottom: 1px solid #ddd;
+}
+
+section h2, 
+section h3 {
+  color: var(--primary-color);
+}
+
+a {
+  text-decoration: none;
+  color: var(--link);
+}
+
+p a, li a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+p a:hover, p a:focus,
+li a:hover, li a:focus {
+  text-decoration-thickness: 2px;
+}
+
+/* ========================================= */
+/* 2. ENCABEZADO (HEADER) Y NAVEGACIÓN       */
+/* ========================================= */
 
 .site-header {
   background-color: #f4f4f4;
@@ -29,18 +70,19 @@ body {
   color: #333;
 }
 
-.header-right .slogan {
-  margin: 0;
-  font-style: italic;
-  color: #555;
-}
-
 .header-right {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
+.header-right .slogan {
+  margin: 0;
+  font-style: italic;
+  color: #555;
+}
+
+/* --- Menú Principal --- */
 .main-nav > ul {
   list-style: none;
   padding: 0;
@@ -51,9 +93,9 @@ body {
 }
 
 .main-nav a {
+  font-weight: bold;
   text-decoration: none;
   color: var(--link);
-  font-weight: bold;
 }
 
 .main-nav a:hover {
@@ -65,6 +107,60 @@ body {
   border-bottom: 2px solid #005aaa;
 }
 
+/* --- Submenú (Dropdown) --- */
+.main-nav li {
+  position: relative;
+}
+
+.submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  list-style: none;
+  margin: 0;
+  padding: 5px 0;
+  min-width: 180px;
+  z-index: 1000;
+  flex-direction: column;
+}
+
+.submenu li {
+  display: block;
+  padding: 5px 15px;
+  white-space: nowrap;
+}
+
+.submenu li a {
+  display: block;
+  text-decoration: none;
+}
+
+.submenu-visible {
+  display: block;
+}
+
+/* --- Selector de Idioma --- */
+.selector-idioma-nav {
+  margin-left: 25px;
+  margin-right: 25px;
+  display: flex;
+  align-items: center;
+  padding-left: 15px;
+}
+
+.selector-idioma-nav select {
+  padding: 4px 6px;
+  font-size: 14px;
+  border-radius: 4px;
+  border: 1px solid #aaa;
+  cursor: pointer;
+  width: auto; /* Sobrescribe el width 100% de los inputs generales */
+}
+
+/* Botón Hamburguesa (Móvil) */
 .menu-toggle {
   display: none;
   font-size: 32px;
@@ -73,17 +169,55 @@ body {
   cursor: pointer;
 }
 
-/* Contenedor del slider: ancho máximo 1280 y proporción 16:9 */
+/* ========================================= */
+/* 3. COMPONENTE: MENSAJE BIENVENIDA (Marquee) */
+/* ========================================= */
+
+.mensaje-bienvenida {
+  width: 100%;
+  margin: 0 0 20px 0;
+  padding: 10px 0;
+  background-color: #f9f9f9;
+  border-top: 3px solid var(--link);
+  border-bottom: 3px solid var(--link);
+}
+
+.marquee {
+  width: 100%;
+  overflow: hidden;
+}
+
+.marquee-inner {
+  display: inline-block;
+  white-space: nowrap;
+  padding-left: 100%;
+  animation: marquee-move 15s linear infinite;
+  font-weight: 600;
+}
+
+.marquee-inner:hover,
+.marquee-inner:focus {
+    animation-play-state: paused;
+}
+
+@keyframes marquee-move {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+/* ========================================= */
+/* 4. COMPONENTE: SLIDER DE IMÁGENES         */
+/* ========================================= */
+
 .slider {
   width: 100%;
-  max-width: 1280px;       /* tamaño máximo del slider */
-  aspect-ratio: 16 / 9;    /* 1280x720 -> 16:9 */
-  margin: 0 auto;          /* centrar en la página */
+  max-width: 1280px;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
   position: relative;
   overflow: visible;
 }
 
-/* Contenedor de las imágenes */
 .slides {
   width: 100%;
   height: 100%;
@@ -92,7 +226,6 @@ body {
   align-items: center;
 }
 
-/* Imágenes del slider */
 .slides img {
   width: 100%;
   height: 100%;
@@ -100,6 +233,7 @@ body {
   display: none;
 }
 
+/* Botones del slider */
 .slider .prev,
 .slider .next {
   position: absolute;
@@ -107,39 +241,42 @@ body {
   transform: translateY(-50%);
   width: 48px;
   height: 48px;
-  border-radius: 10px;
+  border-radius: 10px; /* Corregido de radius:10 */
   border: none;
   cursor: pointer;
   z-index: 10;
   padding: 0;
   overflow: visible;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   font-size: 26px;
   line-height: 1;
 }
 
-.slider .prev {
-  left: -60px;
+.slider .prev { left: -60px; }
+.slider .next { right: -60px; }
+
+.slider-side { display: flex; align-items: center; }
+.slider-side.left { justify-content: flex-start; }
+.slider-side.right { justify-content: flex-end; }
+
+.slider-btn {
+  border: none;
+  padding: 12px 18px;
+  font-size: 26px;
+  background-color: #333;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background .2s ease;
 }
 
-.slider .next {
-  right: -60px;
-}
+.slider-btn:hover { background-color: #666; }
 
-section {
-  padding: 40px 20px;
-  border-bottom: 1px solid #ddd;
-}
-
-section h2 {
-  color: #0077cc;
-}
-
-/* Parametros para la presentación de la sección de Noticias */
+/* ========================================= */
+/* 5. SECCIÓN: NOTICIAS (Home)               */
+/* ========================================= */
 
 .noticias-enlaces {
   display: flex;
@@ -179,15 +316,138 @@ section h2 {
   -webkit-box-orient: vertical;
 }
 
-/* Parametros para la presentación de la sección de Recursos */
+/* ========================================= */
+/* 6. SECCIÓN: HISTORIAS                     */
+/* ========================================= */
 
+.historias { padding: 40px 20px; }
+.historias h2 { margin-bottom: 30px; }
+
+.historia {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 40px;
+  align-items: center;
+}
+
+.historia-img {
+  flex: 0 0 20%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.historia-img img {
+  width: 50%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.historia-texto { flex: 0 0 80%; }
+
+.historia-texto p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ========================================= */
+/* 7. SECCIÓN: GÉNEROS                       */
+/* ========================================= */
+
+.titulo-seccion {
+  text-align: left;
+  padding: 20px;
+  font-size: 28px;
+  color: var(--primary-color);
+}
+
+.subtitulo {
+  text-align: center;
+  font-size: 22px;
+  margin-top: 20px;
+  color: var(--primary-color);
+}
+
+.descripcion-intro {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Buscador de géneros */
+.busqueda-genero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 30px 0;
+}
+
+.busqueda-genero label { font-weight: bold; }
+
+.busqueda-genero input {
+  padding: 8px;
+  width: 250px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.busqueda-genero button {
+  padding: 8px 16px;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Bloques de cada género */
+.bloque-genero {
+  display: flex;
+  gap: 20px;
+  margin: 40px 0;
+  align-items: center;
+}
+
+.genero-imagen {
+  flex: 0 0 30%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.genero-imagen img {
+  width: 80%;
+  max-width: 250px;
+  border-radius: 8px;
+}
+
+.genero-listado { flex: 0 0 70%; }
+
+.genero-listado ul {
+  list-style: disc;
+  padding-left: 20px;
+  font-size: 16px;
+}
+
+/* ========================================= */
+/* 8. SECCIÓN: RECURSOS                      */
+/* ========================================= */
+
+.recursos { padding: 40px 20px; }
+.recursos h2, .recursos h3 { margin-bottom: 35px; }
+.recursos .intro-recursos { margin-bottom: 34px; }
+
+/* Lista horizontal de recursos (Home) */
 .recursos-lista {
   display: flex;
   flex-wrap: nowrap;
   gap: 60px;
   overflow-x: auto;
 }
-
 
 .recurso {
   min-width: 200px;
@@ -201,19 +461,99 @@ section h2 {
   border-radius: 8px;
 }
 
-.recursos .intro-recursos {
-  margin-bottom: 34px;
+/* Tablas de recursos (Página Recursos) */
+.tabla-recursos {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 30px;
+  background-color: #ffffff;
 }
 
-/* Parametros para la presentación de la sección de Contacto */
+.tabla-recursos th,
+.tabla-recursos td {
+  border: 1px solid #dddddd;
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.tabla-recursos th {
+  background-color: #f0f0f0;
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+.titulo-recurso { position: relative; padding-left: 14px; }
+.titulo-recurso::before { content: "•"; position: absolute; left: 0; top: 0; }
+.nota-recursos { font-size: 14px; font-style: italic; }
+
+/* Ajustes específicos de tablas */
+.tabla-recursos audio { width: 180px; }
+
+.tabla-musica td:nth-child(8) { width: 320px; }
+.tabla-musica audio {
+  width: 100%;
+  max-width: 320px;
+  transform: scale(1.20);
+  transform: scaleY(1.0);
+  transform-origin: left center;
+  display: block;
+}
+.tabla-musica th:nth-child(9), .tabla-musica td:nth-child(9) { text-align: center; }
+
+.tabla-partituras th:nth-child(8), .tabla-partituras td:nth-child(8) { text-align: center; }
+
+.tabla-documentos th:nth-child(5), .tabla-documentos td:nth-child(5) { text-align: center; }
+
+.tabla-videos th:nth-child(4), .tabla-videos td:nth-child(4) { text-align: center; }
+.tabla-videos td:nth-child(3) { width: 1200px; } /* Nota: Este ancho es muy grande, verificar en móvil */
+
+/* ========================================= */
+/* CLASE PARA HACER TABLAS RESPONSIVAS       */
+/* ========================================= */
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 20px;
+  border: 1px solid #ddd;
+}
+
+/* ========================================= */
+/* 9. SECCIÓN: ACERCA DE                     */
+/* ========================================= */
+
+.acerca { padding: 40px 20px; }
+.acerca h2 { margin-bottom: 35px; }
+
+.acerca-datos,
+.acerca-tecnica {
+  background-color: #ffffff;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.acerca-datos { text-align: center; }
+
+.acerca-datos ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.acerca-datos li { margin-bottom: 8px; }
+
+/* ========================================= */
+/* 10. SECCIÓN: CONTACTO Y FORMULARIOS       */
+/* ========================================= */
 
 .contacto {
   padding: 40px 20px;
   text-align: left;
-}
-
-.contacto h2 {
-  color: #0077cc;
 }
 
 .formulario-wrapper {
@@ -238,11 +578,7 @@ section h2 {
 }
 
 .columna input,
-.columna textarea {
-  width: 100%;
-  box-sizing: border-box;
-}
-
+.columna textarea { width: 100%; box-sizing: border-box; }
 
 input, textarea {
   padding: 12px;
@@ -252,10 +588,7 @@ input, textarea {
   width: 100%;
 }
 
-textarea {
-  height: 215px;
-}
-
+textarea { height: 215px; }
 
 .botones {
   width: 100%;
@@ -267,24 +600,19 @@ textarea {
 
 button {
   padding: 10px 20px;
-  background-color: #0077cc;
+  background-color: var(--primary-color);
   color: white;
   border: none;
   border-radius: 5px;
   cursor: pointer;
 }
 
+button:hover { background-color: #005fa3; }
+button[type="reset"] { background-color: #999; }
 
-button:hover {
-  background-color: #005fa3;
-}
-
-
-button[type="reset"] {
-  background-color: #999;
-}
-
-/* Parametros para la presentación del Footer */
+/* ========================================= */
+/* 11. PIE DE PÁGINA (FOOTER)                */
+/* ========================================= */
 
 .site-footer {
   background-color: #f4f4f4;
@@ -297,388 +625,35 @@ button[type="reset"] {
   font-size: 14px;
 }
 
-.footer-left h3 {
-  margin: 0;
-  color: #333;
-}
+.footer-left h3 { margin: 0; color: #333; }
+.footer-center { text-align: center; flex: 1; }
 
-.footer-center {
-  text-align: center;
-  flex: 1;
-}
+.footer-right a { margin-left: 10px; }
+.footer-right img { width: 24px; height: 24px; vertical-align: middle; }
 
-.footer-right a {
-  margin-left: 10px;
-}
-
-.footer-right img {
-  width: 24px;
-  height: 24px;
-  vertical-align: middle;
-}
-
-/* Parametros para la presentación del Historias */
-
-.historias {
-  padding: 40px 20px;
-}
-
-.historias h2 {
-  color: #0077cc;
-  margin-bottom: 30px;
-}
-
-.historia {
-  display: flex;
-  gap: 20px;
-  margin-bottom: 40px;
-  align-items: center;
-}
-
-.historia-img {
-  flex: 0 0 20%;
-  display: flex;
-  justify-content: center;
-  align-items: center
-}
-
-.historia-img img {
-  width: 50%;
-  height: auto;
-  border-radius: 8px;
-}
-
-.historia-texto {
-  flex: 0 0 80%;
-}
-
-.historia-texto p {
-  font-size: 16px;
-  line-height: 1.6;
-  margin: 0;
-}
-
-/* Parametros para la presentación del Géneros */
-
-.titulo-seccion {
-  text-align: left;
-  padding: 20px;
-  font-size: 28px;
-  color: #0077cc;
-}
-
-.subtitulo {
-  text-align: center;
-  font-size: 22px;
-  margin-top: 20px;
-  color: #0077cc;
-}
-
-.descripcion-intro {
-  text-align: center;
-  max-width: 800px;
-  margin: 0 auto;
-  font-size: 16px;
-  line-height: 1.6;
-}
-
-.busqueda-genero {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  margin: 30px 0;
-}
-
-.busqueda-genero label {
-  font-weight: bold;
-}
-
-.busqueda-genero input {
-  padding: 8px;
-  width: 250px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-}
-
-.busqueda-genero button {
-  padding: 8px 16px;
-  background-color: #0077cc;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-.bloque-genero {
-  display: flex;
-  gap: 20px;
-  margin: 40px 0;
-  align-items: center;
-}
-
-.genero-imagen {
-  flex: 0 0 30%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.genero-imagen img {
-  width: 80%;
-  max-width: 250px;
-  border-radius: 8px;
-}
-
-.genero-listado {
-  flex: 0 0 70%;
-}
-
-.genero-listado ul {
-  list-style: disc;
-  padding-left: 20px;
-  font-size: 16px;
-}
-
-/* Parametros para la Aplicación de Media Querys */
-
-@media (max-width: 768px) {
-  .main-nav > ul {
-    flex-direction: column;
-    gap: 10px;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .header-content {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .noticia {
-    width: 100%;
-    height: auto;
-  }
-
-  .formulario-contacto {
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .columna {
-    width: 100%;
-  }
-}
-
-/* Parametros para la Aplicación de Accesibilidad */
+/* ========================================= */
+/* 12. ACCESIBILIDAD                         */
+/* ========================================= */
 
 a:focus, button:focus, input:focus {
-  outline: 3px solid #0077cc;
+  outline: 3px solid var(--primary-color);
   outline-offset: 2px;
   background-color: #eef6ff;
 }
 
-:root {
-  --link: #0066cc;
-}
-
-p a, li a {
-  color: var(--link);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-p a:hover, p a:focus,
-li a:hover, li a:focus {
-  text-decoration-thickness: 2px;
-}
-
-/* Parametros para la presentación de Submenú en la navegación principal */
-
-.main-nav > ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  gap: 15px;
-}
-
-.main-nav li {
-  position: relative;
-}
-
-.submenu {
-  display: none;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  background-color: #ffffff;
-  border: 1px solid #ccc;
-  list-style: none;
-  margin: 0;
-  padding: 5px 0;
-  min-width: 180px;
-  z-index: 1000;
-}
-
-.submenu li {
-  display: block;
-  padding: 5px 15px;
-  white-space: nowrap;
-}
-
-.submenu li a {
-  display: block;
-  text-decoration: none;
-}
-
-.submenu-visible {
-  display: block;
-}
-
-/* ===========================*/
-/* ===== SLIDER GENERAL ===== */
-/* ===========================*/
-
-/* ==============================*/
-/* ===== BOTONES LATERALES ===== */
-/* ==============================*/
-
-.slider-side {
-  display: flex;
-  align-items: center;
-}
-
-.slider-btn {
-  border: none;
-  padding: 12px 18px;
-  font-size: 26px;
-  background-color: #333;
-  color: #fff;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background .2s ease;
-}
-
-.slider-btn:hover {
-  background-color: #666;
-}
-
-.slider-side.left {
-  justify-content: flex-start;
-}
-
-.slider-side.right {
-  justify-content: flex-end;
-}
-
-.mensaje-bienvenida {
-  width: 100%;
-  margin: 0 0 20px 0;
-  padding: 10px 0;
-  background-color: #f9f9f9;
-  border-top: 3px solid #0066cc;
-  border-bottom: 3px solid #0066cc;
-}
-
-.selector-idioma {
-  max-width: 1000px;
-  margin: 0 auto 8px auto;
-  padding: 0 15px;
-}
-
-.marquee {
-  width: 100%;
-  overflow: hidden;
-}
-
-.marquee-inner {
-  display: inline-block;
-  white-space: nowrap;
-  padding-left: 100%;
-  animation: marquee-move 15s linear infinite;
-  font-weight: 600;
-}
-
-.marquee-inner:hover,
-.marquee-inner:focus {
-    animation-play-state: paused;
-}
-
-@keyframes marquee-move {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-100%);
-  }
-}
-/* ====================*/
-/* ===== SUBMENÚ ===== */
-/* ====================*/
-
-.main-nav li {
-  position: relative;
-}
-
-.submenu {
-  display: none;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  background-color: #ffffff;
-  border: 1px solid #ccc;
-  list-style: none;
-  margin: 0;
-  padding: 5px 0;
-  min-width: 180px;
-  z-index: 1000;
-
-  flex-direction: column;
-}
-
-.submenu li {
-  display: block;
-  padding: 5px 15px;
-  white-space: nowrap;
-}
-
-.submenu li a {
-  display: block;
-  text-decoration: none;
-}
-
-.submenu-visible {
-  display: block;
-}
-
-/* Ajuste para del menú adicionando el selector del idioma */
-
-.selector-idioma-nav {
-  margin-left: 25px;
-  margin-right: 25px;
-  display: flex;
-  align-items: center;
-  padding-left: 15px;
-}
-
-.selector-idioma-nav select {
-  padding: 4px 6px;
-  font-size: 14px;
-  border-radius: 4px;
-  border: 1px solid #aaa;
-  cursor: pointer;
-}
-
-/* ===================================================*/
-   /* ====== ESTILO PARA DISPOSITIVOS MÓVILES ====== */
-/*====================================================*/
-
+/* ========================================= */
+/* 13. DISEÑO RESPONSIVO (MEDIA QUERIES)     */
+/* ========================================= */
 
 @media (max-width: 768px) {
+  
+  /* Ajustes generales */
+  body {
+    padding-top: 220px; /* Más espacio porque el header crece verticalmente */
+  }
 
+  /* Ajustes Header */
   .header-content {
-    display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -688,21 +663,26 @@ li a:hover, li a:focus {
     padding: 10px 0;
   }
 
-   .header-left {
+  .header-left {
     width: 100%;
     text-align: center;
   }
 
   .header-left h1 {
-    margin: 0;
     font-size: 24px;
     text-align: center;
   }
 
-  body {
-    padding-top: 220px;
+  .header-right {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    margin-top: 6px;
   }
 
+  /* Menú Navegación Móvil */
   .menu-toggle {
     display: inline-flex;
     align-items: center;
@@ -718,43 +698,65 @@ li a:hover, li a:focus {
 
   .main-nav {
     width: 100%;
-    display: none;
+    display: none; /* Se oculta inicialmente */
   }
 
-   .main-nav.active {
-    display: block;
+  .main-nav.active {
+    display: block; /* Se muestra con JS */
   }
 
   .main-nav > ul {
-    display: flex;
     flex-direction: column;
+    gap: 10px;
     align-items: center;
-    gap: 8px;
-    padding: 0;
+    justify-content: center;
     margin: 10px 0 0 0;
+    padding: 0;
   }
 
-  .header-right {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 4px;
-    margin-top: 6px;
+  /* ... (aquí irán tus otros estilos móviles) ... */
+
+  /* CORRECCIÓN SLIDER MÓVIL */
+  .slider .prev {
+    left: 10px;   /* Antes era -60px, ahora lo metemos a la pantalla */
+    background-color: rgba(51, 51, 51, 0.7); /* Un poco transparente para ver la foto */
   }
 
+  .slider .next {
+    right: 10px;  /* Antes era -60px, ahora lo metemos a la pantalla */
+    background-color: rgba(51, 51, 51, 0.7);
+  }
+  
+  /* Opcional: Ajustar tamaño de flechas en móvil si son muy grandes */
+  .slider-btn {
+    padding: 8px 12px;
+    font-size: 20px;
+  }
+  
+  /* Selector idioma móvil */
   .selector-idioma-nav {
     margin-left: 0;
     padding-left: 0;
-    display: flex;
     justify-content: center;
   }
+  .selector-idioma-nav select { margin: 0; }
 
-  .selector-idioma-nav select {
-    margin: 0;
+  /* Ajustes Componentes y Secciones */
+  .noticia {
+    width: 100%;
+    height: auto;
   }
 
+  .formulario-contacto {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .columna {
+    width: 100%;
+  }
+
+  /* Ajuste Historias */
   .historia {
     flex-direction: column;
     align-items: center;
@@ -775,142 +777,4 @@ li a:hover, li a:focus {
     flex: 0 0 auto;
     width: 100%;
   }
-
 }
-
-/* ===================================================*/
-/* =========== ESTILO PARA PÁGINA RECURSOS ========== */
-/*====================================================*/
-
-.recursos {
-  padding: 40px 20px;
-}
-
-.recursos h2,
-.recursos h3 {
-  color: #0077cc;
-  margin-bottom: 35px;
-}
-
-.tabla-recursos {
-  width: 100%;
-  border-collapse: collapse;
-  margin-bottom: 30px;
-  background-color: #ffffff;
-}
-
-.tabla-recursos th,
-.tabla-recursos td {
-  border: 1px solid #dddddd;
-  padding: 8px 10px;
-  text-align: left;
-  font-size: 14px;
-}
-
-.tabla-recursos th {
-  background-color: #f0f0f0;
-  color: #0077cc;
-  font-weight: bold;
-}
-
-.tabla-recursos audio {
-  width: 180px;
-}
-
-.nota-recursos {
-  font-size: 14px;
-  font-style: italic;
-}
-
-.tabla-musica td:nth-child(8) {
-  width: 320px;
-}
-
-.tabla-musica audio {
-  width: 100%;
-  max-width: 320px;
-  transform: scale(1.20);
-  transform: scaleY(1.0);
-  transform-origin: left center;
-  display: block;
-}
-
-.titulo-recurso {
-  position: relative;
-  padding-left: 14px;
-}
-
-.titulo-recurso::before {
-  content: "•";
-  position: absolute;
-  left: 0;
-  top: 0;
-}
-
-.tabla-musica th:nth-child(9),
-.tabla-musica td:nth-child(9) {
-  text-align: center;
-}
-
-.tabla-partituras th:nth-child(8),
-.tabla-partituras td:nth-child(8) {
-  text-align: center;
-}
-
-.tabla-documentos th:nth-child(5),
-.tabla-documentos td:nth-child(5) {
-  text-align: center;
-}
-
-.tabla-videos th:nth-child(4),
-.tabla-videos td:nth-child(4) {
-
-  text-align: center;
-}
-.tabla-videos td:nth-child(3) {
-  width: 1200px;
-}
-
-/* ====================================================*/
-/* =========== ESTILO PARA PÁGINA ACERCA DE ========== */
-/*=====================================================*/
-
-.acerca {
-  padding: 40px 20px;
-}
-
-.acerca h2 {
-  color: #0077cc;
-  margin-bottom: 35px;
-}
-
-.acerca-datos,
-.acerca-tecnica {
-  background-color: #ffffff;
-  padding: 20px;
-  margin-bottom: 20px;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-}
-
-.acerca-datos {
-  text-align: center;
-}
-
-.acerca-datos ul {
-  list-style: none;
-  padding-left: 0;
-  margin: 0 auto;
-  text-align: center;
-
-}
-
-.acerca-datos li {
-  margin-bottom: 8px;
-}
-
-.acerca-datos h3,
-.acerca-tecnica h3 {
-  color: #0077cc;
-}
-
