@@ -96,39 +96,36 @@ body {
 .slides img {
   width: 100%;
   height: 100%;
-  object-fit: contain;      /* mostrar toda la imagen SIN recortar */
-  display: none;            /* tu JS pondrá display:block en la activa */
+  object-fit: contain;
+  display: none;
 }
 
-/* Botones del slider (anterior / siguiente) */
 .slider .prev,
 .slider .next {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 48px;              /* botón más grande */
+  width: 48px;
   height: 48px;
   border-radius: 10px;
   border: none;
   cursor: pointer;
   z-index: 10;
-  padding: 0;               /* que no agregue espacio extra */
-  overflow: visible;        /* no cortar el contenido */
+  padding: 0;
+  overflow: visible;
 
-  display: flex;            /* centramos el ícono dentro */
+  display: flex;
   align-items: center;
   justify-content: center;
 
-  font-size: 26px;          /* tamaño del símbolo de flecha */
-  line-height: 1;           /* evita cortes verticales */
+  font-size: 26px;
+  line-height: 1;
 }
 
-/* Flecha izquierda: fuera del borde de la imagen */
 .slider .prev {
-  left: -60px;   /* ajusta si la quieres más cerca/lejos */
+  left: -60px;
 }
 
-/* Flecha derecha: fuera del borde de la imagen */
 .slider .next {
   right: -60px;
 }
@@ -204,6 +201,9 @@ section h2 {
   border-radius: 8px;
 }
 
+.recursos .intro-recursos {
+  margin-bottom: 34px;
+}
 
 /* Parametros para la presentación de la sección de Contacto */
 
@@ -778,7 +778,10 @@ li a:hover, li a:focus {
 
 }
 
-/* Estilos para la página de Recursos */
+/* ===================================================*/
+/* =========== ESTILO PARA PÁGINA RECURSOS ========== */
+/*====================================================*/
+
 .recursos {
   padding: 40px 20px;
 }
@@ -786,7 +789,7 @@ li a:hover, li a:focus {
 .recursos h2,
 .recursos h3 {
   color: #0077cc;
-  margin-bottom: 35px;  /* antes 15 o 20 – ahora más espacio */
+  margin-bottom: 35px;
 }
 
 .tabla-recursos {
@@ -806,9 +809,8 @@ li a:hover, li a:focus {
 
 .tabla-recursos th {
   background-color: #f0f0f0;
-  color: #0077cc;      /* ← color del texto de los encabezados */
+  color: #0077cc;
   font-weight: bold;
-/* text-align: center; */
 }
 
 .tabla-recursos audio {
@@ -820,25 +822,22 @@ li a:hover, li a:focus {
   font-style: italic;
 }
 
-/* Columna "Escuchar" más ancha solo en la tabla de música */
 .tabla-musica td:nth-child(8) {
-  width: 320px;           /* puedes subirlo a 500 si quieres más ancho */
+  width: 320px;
 }
 
-/* Reproductor de audio más grande dentro de la tabla de música */
 .tabla-musica audio {
-  width: 100%;            /* ocupa todo el ancho de la celda */
-  max-width: 320px;       /* mismo valor aprox. que la columna */
-  transform: scale(1.20); /* 1.35 = 135% del tamaño original */
-  transform: scaleY(1.0); /* 1.0 = normal; 1.4 = 40% más alto */
-  transform-origin: left center; /* que crezca hacia la derecha */
+  width: 100%;
+  max-width: 320px;
+  transform: scale(1.20);
+  transform: scaleY(1.0);
+  transform-origin: left center;
   display: block;
 }
 
-/* Viñeta en los títulos (columna Título) */
 .titulo-recurso {
   position: relative;
-  padding-left: 14px;   /* espacio para la bolita */
+  padding-left: 14px;
 }
 
 .titulo-recurso::before {
@@ -848,44 +847,41 @@ li a:hover, li a:focus {
   top: 0;
 }
 
-/* Centrar solo la columna "Descargar" de la tabla de Música (columna 8) */
 .tabla-musica th:nth-child(9),
 .tabla-musica td:nth-child(9) {
   text-align: center;
 }
 
-/* Centrar solo la columna "Ver / Descargar" de la tabla de Partituras (columna 8) */
 .tabla-partituras th:nth-child(8),
 .tabla-partituras td:nth-child(8) {
   text-align: center;
 }
 
-/* Centrar solo la columna "Descargar" de la tabla de Documentos (columna 5) */
 .tabla-documentos th:nth-child(5),
 .tabla-documentos td:nth-child(5) {
   text-align: center;
 }
 
-/* Centrar solo la columna "Enlace" (Ver en línea) de la tabla de Videos (columna 4) */
 .tabla-videos th:nth-child(4),
 .tabla-videos td:nth-child(4) {
 
   text-align: center;
 }
 .tabla-videos td:nth-child(3) {
-  width: 1200px;           /* puedes subirlo a 500 si quieres más ancho */
+  width: 1200px;
 }
 
+/* ====================================================*/
+/* =========== ESTILO PARA PÁGINA ACERCA DE ========== */
+/*=====================================================*/
 
-
-/* Estilos para la página Acerca de */
 .acerca {
   padding: 40px 20px;
 }
 
 .acerca h2 {
   color: #0077cc;
-  margin-bottom: 35px;  /* mismo truco aquí */
+  margin-bottom: 35px;
 }
 
 .acerca-datos,
@@ -897,7 +893,6 @@ li a:hover, li a:focus {
   box-shadow: 0 2px 4px rgba(0,0,0,0.05);
 }
 
-/* Centramos el bloque de datos del estudiante */
 .acerca-datos {
   text-align: center;
 }
@@ -912,10 +907,6 @@ li a:hover, li a:focus {
 
 .acerca-datos li {
   margin-bottom: 8px;
-}
-
-.recursos .intro-recursos {
-  margin-bottom: 34px;   /* prueba con 24, 32, lo que te guste */
 }
 
 .acerca-datos h3,
