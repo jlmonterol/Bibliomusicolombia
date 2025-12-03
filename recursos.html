@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bibliomusicolombia</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header" role="banner" aria-label="Encabezado del sitio">
+    <div class="header-content">
+      <div class="header-left">
+        <h1>Bibliomusicolombia</h1>
+      </div>
+      <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+<nav class="main-nav" role="navigation" aria-label="Menú principal">
+  <ul>
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="historias.html">Historias</a></li>
+    <li class="has-submenu">
+      <a href="generos.html">Géneros</a>
+      <ul class="submenu">
+        <li><a href="generos.html#bambuco">Bambuco</a></li>
+        <li><a href="generos.html#pasillo">Pasillo</a></li>
+        <li><a href="generos.html#porro">Porro</a></li>
+        <li><a href="generos.html#merengue">Merengue</a></li>
+      </ul>
+    </li>
+    <li><a href="recursos.html">Recursos</a></li>
+    <li><a href="acerca.html">Acerca de</a></li>
+  </ul>
+</nav>
+    <div class="header-right">
+      <p class="slogan">Donde las melodías te conectan con tus raíces</p>
+      <div class="selector-idioma-nav">
+        <select id="language">
+          <option value="es">Español</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+<section class="mensaje-bienvenida">
+  <div class="marquee">
+    <div class="marquee-inner" id="mensaje-personalizado"></div>
+  </div>
+</section>
+	
+<main role="main" aria-label="Contenido principal">
+
+  <section class="recursos" role="region" aria-label="Recursos musicales">
+    <h2>Catálogo de recursos</h2>
+    <p>
+      En esta sección encontrarás grabaciones de audio, partituras, documentos y material audiovisual
+      relacionados con los géneros del folclor colombiano. Puedes escuchar, ver o descargar los
+      archivos para estudiarlos con más calma.
+    </p>
+
+    <!-- ===================== MÚSICA (MP3) ===================== -->
+    <h3>Música (archivos .mp3 y .wav)</h3>
+    <p>Haz clic en el botón de reproducción para escuchar cada pista o en el enlace para descargarla.</p>
+
+    <table class="tabla-recursos tabla-musica" aria-label="Tabla de recursos de audio">
+      <thead>
+        <tr>
+          <th scope="col">Título</th>
+          <th scope="col">Género</th>
+          <th scope="col">Intérprete</th>
+          <th scope="col">Compositor</th>
+          <th scope="col">Región</th>
+          <th scope="col">Formato músical</th>
+          <th scope="col">Arreglista</th>
+          <th scope="col">Escuchar</th>
+          <th scope="col">Descargar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- EJEMPLOS: reemplaza las rutas y los datos por tus propios archivos -->
+        <tr>
+          <td><span class="titulo-recurso">En mi ribera</span></td>
+          <td>Guabina</td>
+          <td>Andres Villamil</td>
+          <td>Gentil Montaña</td>
+          <td>Andina</td>
+          <td>Guitarra solista</td>
+          <td>N/A</td>
+          <td>
+            <audio controls>
+              <source src="media/audio/Audio_MP3_AndresVillamil_EnMi_Ribera.mp3" type="audio/mpeg">
+              Tu navegador no soporta el elemento de audio.
+            </audio>
+          </td>
+          <td><a href="media/audio/Audio_MP3_AndresVillamil_EnMi_Ribera.mp3" download>Descargar MP3</a></td>
+        </tr>
+        <tr>
+          <td><span class="titulo-recurso">Bambuco en Em</span></td>
+          <td>Bambuco</td>
+          <td>Andres Villamil</td>
+          <td>Adolfo Mejía</td>
+          <td>Andina</td>
+          <td>Guitarra solista</td>
+          <td>Andres Villamil</td>
+          <td>
+            <audio controls>
+              <source src="media/audio/Audio_MP3_AndresVillamil_BambucoEnEm.mp3" type="audio/mpeg">
+              Tu navegador no soporta el elemento de audio.
+            </audio>
+          </td>
+          <td><a href="media/audio/Audio_MP3_AndresVillamil_BambucoEnEm.mp3" download>Descargar MP3</a></td>
+        </tr>
+        <tr>
+          <td><span class="titulo-recurso">Suite Colombiana N°2 - IV - Porro</span></td>
+          <td>Porro</td>
+          <td>Eduardo Fernández</td>
+          <td>Gentil Montaña</td>
+          <td>Caribe</td>
+          <td>Guitarra solista</td>
+          <td>N/A</td>
+          <td>
+            <audio controls>
+              <source src="media/audio/Audio_MP3_EduardoFernandez_SuiteColombianaN2_IV_Porro.mp3" type="audio/mpeg">
+              Tu navegador no soporta el elemento de audio.
+            </audio>
+          </td>
+          <td><a href="media/audio/Audio_MP3_EduardoFernandez_SuiteColombianaN2_IV_Porro.mp3" download>Descargar MP3</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================== PARTITURAS (PDF) ===================== -->
+
+    <h3>Partituras / Scores (archivos .pdf)</h3>
+    <p>Puedes ver las partituras en una nueva pestaña o descargarlas a tu equipo.</p>
+
+    <table class="tabla-recursos tabla-partituras" aria-label="Tabla de recursos de partituras">
+      <thead>
+        <tr>
+          <th scope="col">Título</th>
+          <th scope="col">Género</th>
+          <th scope="col">Compositor</th>
+          <th scope="col">Región</th>
+          <th scope="col">Formato músical</th>
+          <th scope="col">Instrumentos</th>
+          <th scope="col">Arreglista</th>
+          <th scope="col">Ver / Descargar</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <tr>
+          <td><span class="titulo-recurso">En mi ribera</span></td>
+          <td>Guabina</td>
+          <td>Gentil Montaña</td>
+          <td>Andina</td>
+          <td>Instrumental</td>
+          <td>Guitarra solista</td>
+          <td>N/A</td>
+          <td>
+            <a href="media/partituras/Score_PDF_GentilMontana_EnMiRibera_Guabina.pdf" target="_blank" rel="noopener noreferrer">
+              Abrir PDF
+            </a>
+            |
+            <a href="media/partituras/Score_PDF_GentilMontana_EnMiRibera_Guabina.pdf" download>Descargar</a>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="titulo-recurso">Bambuco en Em</span></td>
+          <td>Bambuco</td>
+          <td>Adolfo Mejía</td>
+          <td>Andina</td>
+          <td>Instrumental</td>
+          <td>Guitarra solista</td>
+          <td>Andres Villamil</td>
+          <td>
+            <a href="media/partituras/Score_PDF_AdolfoMejia_BambucoEm_Bambuco.pdf" target="_blank" rel="noopener noreferrer">
+              Abrir PDF
+            </a>
+            |
+            <a href="media/partituras/Score_PDF_AdolfoMejia_BambucoEm_Bambuco.pdf" download>Descargar</a>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="titulo-recurso">Llamarada</span></td>
+          <td>Vals</td>
+          <td>Jorge Villamil Cordovez</td>
+          <td>Andina</td>
+          <td>Instrumental</td>
+          <td>Guitarra solista</td>
+          <td>Mario Ramos</td>
+          <td>
+            <a href="media/partituras/Score_PDF_JorgeVillamil_Llamarada_Vals.pdf" target="_blank" rel="noopener noreferrer">
+              Abrir PDF
+            </a>
+            |
+            <a href="media/partituras/Score_PDF_JorgeVillamil_Llamarada_Vals.pdf" download>Descargar</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================== DOCUMENTOS ===================== -->
+    <h3>Documentos</h3>
+    <p>Artículos, guías y otros textos de apoyo relacionados con la música colombiana.</p>
+
+    <table class="tabla-recursos tabla-documentos" aria-label="Tabla de documentos">
+      <thead>
+        <tr>
+          <th scope="col">Nombre del documento</th>
+          <th scope="col">Autor</th>
+          <th scope="col">Descripción</th>
+          <th scope="col">Formato</th>
+          <th scope="col">Descargar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- EJEMPLOS: ajusta las rutas y los datos -->
+        <tr>
+          <td><span class="titulo-recurso">La música andina como escenario de la educación artística desde la temática ambiental</span></td>
+          <td>Fernando Castiblanco Lancheros y Mauricio Jaramillo Nogueira</td>
+          <td>Este trabajo propone fortalecer la educación ambiental teniendo como herramienta, la música andina.</td>
+          <td>PDF</td>
+          <td><a href="media/documentos/TE-11495.pdf" download>Descargar</a></td>
+        </tr>
+        <tr>
+          <td><span class="titulo-recurso">Panorama histórico de la música andina colombiana en la licenciatura en música</span></td>
+          <td>Angela Patricia Gil Cuy</td>
+          <td>Panorama histórico de la música andina colombiana en la Universidad Pedagogíca</td>
+          <td>PDF</td>
+          <td><a href="media/documentos/PanoramaHistorico_MusicaAndinaColombiana.pdf" download>Descargar</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================== DOCUMENTAL / VÍDEO ===================== -->
+    <h3>Documental / Vídeo</h3>
+    <p>Enlaces a material audiovisual disponible en la web.</p>
+
+    <table class="tabla-recursos tabla-videos" aria-label="Tabla de documentales y videos">
+      <thead>
+        <tr>
+          <th scope="col">Título</th>
+          <th scope="col">Autor</th>
+          <th scope="col">Descripción</th>
+          <th scope="col">Enlace</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- EJEMPLOS: reemplaza los enlaces por los que quieras recomendar -->
+        <tr>
+          <td><span class="titulo-recurso">Lucho, el documental</span></td>
+          <td>Señal Colombia</td>
+          <td>Hace 100 años nació el hombre que cambiaría la historia musical de Colombia. Y aunque sus canciones más emblemáticas nunca han dejado de sonar, pocos han tenido la grata experiencia de conocer la maravillosa y oculta  historia de su autor, ni tampoco se han deleitado con las divertidas anécdotas que inspiraron canciones como Carmen de Bolívar, San Fernando, Prende la vela, Salsipuedes y otras que, de manera mágica generan emotivos sentimientos de patriotismo.</td>
+          <td>
+            <a href="https://www.youtube.com/watch?v=uEWGnFjnjXs" target="_blank" rel="noopener noreferrer">
+              Ver en línea
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="titulo-recurso">Historia de la música Colombiana</span></td>
+          <td>Adriana Chilito</td>
+          <td>Fue en 1492 cuando Cristóbal Colón desembarcó por primera vez en el área que luego se llamaría América. Las culturas indígenas que habitaban el lugar, tenían un amplio estilo musical con instrumentos originales que fabricaban ellos mismos… tenian instrumentos de percusión, flautas y trompetas.</td>
+          <td>
+            <a href="https://www.youtube.com/watch?v=qmB_54uYGBY" target="_blank" rel="noopener noreferrer">
+              Ver en línea
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================== INVITACIÓN A COMPARTIR MATERIAL ===================== -->
+    <h3>¿Tienes material para compartir?</h3>
+    <p class="nota-recursos">
+      Si dispones de grabaciones, partituras o documentos <strong>libres de derechos de autor</strong> que desees compartir,
+      puedes enviarlos al siguiente correo electrónico:
+      <a href="mailto:jlmonterol@unadvirtual.edu.co">jlmonterol@unadvirtual.edu.co</a>.
+    </p>
+
+  </section>
+</main>
+
+	<footer class="site-footer" role="contentinfo" aria-label="Pie de página">
+  <div class="footer-left">
+    <h3>Bibliomusicolombia</h3>
+  </div>
+  <div class="footer-center">
+    <p>Todos los derechos reservados a - Jose Luis Montero Laguado - UNAD - Programación WEB - 2025</p>
+  </div>
+  <div class="footer-right">
+    <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <img src="images/icon_facebook.png" alt="Facebook">
+    </a>
+    <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <img src="images/icon_instagram.png" alt="Instagram">
+    </a>
+    <a href="https://www.twitter.com" target="_blank" rel="noopener noreferrer" aria-label="X">
+      <img src="images/icon_x.png" alt="X">
+    </a>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

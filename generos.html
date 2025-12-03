@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bibliomusicolombia</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header" role="banner" aria-label="Encabezado del sitio">
+    <div class="header-content">
+      <div class="header-left">
+        <h1>Bibliomusicolombia</h1>
+      </div>
+      <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+<nav class="main-nav" role="navigation" aria-label="Menú principal">
+  <ul>
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="historias.html">Historias</a></li>
+    <li class="has-submenu">
+      <a href="generos.html">Géneros</a>
+      <ul class="submenu">
+        <li><a href="generos.html#bambuco">Bambuco</a></li>
+        <li><a href="generos.html#pasillo">Pasillo</a></li>
+        <li><a href="generos.html#porro">Porro</a></li>
+        <li><a href="generos.html#merengue">Merengue</a></li>
+      </ul>
+    </li>
+    <li><a href="recursos.html">Recursos</a></li>
+    <li><a href="acerca.html">Acerca de</a></li>
+  </ul>
+</nav>
+    <div class="header-right">
+      <p class="slogan">Donde las melodías te conectan con tus raíces</p>
+      <div class="selector-idioma-nav">
+        <select id="language">
+          <option value="es">Español</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+<section class="mensaje-bienvenida">
+  <div class="marquee">
+    <div class="marquee-inner" id="mensaje-personalizado"></div>
+  </div>
+</section>
+
+  <main role="main" aria-label="Contenido principal">
+  <section class="generos" role="region" aria-label="Géneros">
+    <h2 class="titulo-seccion">Géneros</h2>
+
+    <h3 class="subtitulo">Introducción</h3>
+    <p class="descripcion-intro">
+      Colombia es un mosaico sonoro donde cada región canta su identidad a través de géneros folclóricos únicos. Desde el ritmo vibrante de la cumbia y el porro en la costa Caribe, hasta el bambuco y el pasillo que florecen en los Andes, cada estilo musical es una expresión viva de historia, territorio y alma colectiva. El currulao del Pacífico retumba con tambores que evocan raíces africanas, mientras el joropo llanero galopa con fuerza entre arpas y maracas. Estos géneros no solo animan fiestas y celebraciones: son vehículos de memoria, resistencia y afecto. En sus letras y melodías se entrelazan mitos, luchas, paisajes y emociones que han acompañado al pueblo colombiano por generaciones. Explorar estos ritmos es descubrir un país que canta con el corazón, donde la música folclórica no es solo tradición, sino una forma profunda de narrar quiénes somos.
+    </p>
+
+    <div class="busqueda-genero">
+      <label for="buscar-genero">Buscar Género:</label>
+      <input type="text" id="buscar-genero" name="buscar-genero" placeholder="Ejemplo: Pasillo, Bambuco, Porro...">
+      <button type="button">Buscar</button>
+    </div>
+
+  </section>
+
+	<article id="bambuco">
+      <div class="bloque-genero">
+        <div class="genero-imagen">
+	<img src="images/Bambuco.png" alt="Géneros Bambuco">
+        </div>
+        <div class="genero-listado">
+          <ul>
+			  <li>Bambuco tradicional</li>
+			  <li>Bambuco tradicional - Variante II</li>
+			  <li>Bambuco tradicional - Variante III</li>
+			  <li>Bambuco tradicional - Variante IV</li>
+			  <li>Bambuco tradicional - Variante V</li>
+			  <li>Bambuco tradicional - Variante 3/4</li>
+			  <li>Bambuco tradicional - Variante 3/4 II</li>
+			  <li>Bambuco tradicional - Variante 3/4 III</li>
+			  <li>Bambuco tradicional - Variante 3/4 IV</li>
+			  <li>Bambuco - Paisa</li>
+			  <li>Bambuco - Paisa II</li>
+			  <li>Bambuco - Paisa III</li>
+			  <li>Bambuco - Paísa IV</li>
+			  <li>Bambuco - "a lo chunco"</li>
+			  <li>Bambuco - "a lo chunco II"</li>
+			  <li>Bambuco - Fiestero</li>
+			  <li>Bambuco - Fiestero II</li>
+			  <li>Bambuco - Sureño</li>
+			  <li>Bambuco - Caucano</li>
+			  <li>Bambuco - Patiano</li>
+          </ul>
+        </div>
+      </div>
+	</article>
+
+      <hr>
+
+	<article id="pasillo">
+      <div class="bloque-genero">
+        <div class="genero-imagen">
+	<img src="images/Pasillo.png" alt="Géneros Pasillo">
+        </div>
+        <div class="genero-listado">
+		<ul>
+		  <li>Pasillo (Lento)</li>
+		  <li>Pasillo (Rápido)</li>
+		  <li>Pasillo (Conjunto Instrumental)</li>
+		  <li>Pasillo (Canción)</li>
+		  <li>Pasillo (Balada)</li>
+		  <li>Pasillo (Instrumental)</li>
+		</ul>
+        </div>
+      </div>
+	</article>
+
+        <hr>
+
+	<article id="porro">
+      <div class="bloque-genero">
+        <div class="genero-imagen">
+	<img src="images/Porro.png" alt="Géneros Porro">
+        </div>
+        <div class="genero-listado">
+		<ul>
+		  <li>Porro (Palitiao)</li>
+		  <li>Porro (Tapao)</li>
+      <li>Porro (Parrandero)</li>
+		  <li>Porro</li>
+		</ul>
+        </div>
+      </div>
+	</article>
+
+          <hr>
+
+	<article id="merengue">
+      <div class="bloque-genero">
+        <div class="genero-imagen">
+	<img src="images/Merengue.png" alt="Géneros Merengue">
+        </div>
+        <div class="genero-listado">
+		<ul>
+		  <li>Merengue</li>
+		  <li>Merengue (Carranguero)</li>
+		  <li>Merengue (Chiguano)</li>
+      <li>Merengue (Arriao)</li>
+      <li>Merengue (Joropeado)</li>
+      <li>Merengue (Pasajero)</li>
+      <li>Merengue (Redovado)</li>
+
+		</ul>
+        </div>
+      </div>
+	</article>
+	  
+  </main>
+
+	<footer class="site-footer" role="contentinfo" aria-label="Pie de página">
+  <div class="footer-left">
+    <h3>Bibliomusicolombia</h3>
+  </div>
+  <div class="footer-center">
+    <p>Todos los derechos reservados a - Jose Luis Montero Laguado - UNAD - Programación WEB - 2025</p>
+  </div>
+  <div class="footer-right">
+    <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <img src="images/icon_facebook.png" alt="Facebook">
+    </a>
+    <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <img src="images/icon_instagram.png" alt="Instagram">
+    </a>
+    <a href="https://www.twitter.com" target="_blank" rel="noopener noreferrer" aria-label="X">
+      <img src="images/icon_x.png" alt="X">
+    </a>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

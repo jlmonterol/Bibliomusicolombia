@@ -1,0 +1,925 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  padding-top: 120px;
+  background: #f5f6fa;
+}
+
+.site-header {
+  background-color: #f4f4f4;
+  padding: 20px;
+  border-bottom: 2px solid #ccc;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.header-left h1 {
+  margin: 0;
+  font-size: 24px;
+  color: #333;
+}
+
+.header-right .slogan {
+  margin: 0;
+  font-style: italic;
+  color: #555;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.main-nav > ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: var(--link);
+  font-weight: bold;
+}
+
+.main-nav a:hover {
+  color: #005aaa;
+}
+
+.main-nav a[aria-current="page"] {
+  color: #005aaa;
+  border-bottom: 2px solid #005aaa;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 32px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Contenedor del slider: ancho máximo 1280 y proporción 16:9 */
+.slider {
+  width: 100%;
+  max-width: 1280px;       /* tamaño máximo del slider */
+  aspect-ratio: 16 / 9;    /* 1280x720 -> 16:9 */
+  margin: 0 auto;          /* centrar en la página */
+  position: relative;
+  overflow: visible;
+}
+
+/* Contenedor de las imágenes */
+.slides {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Imágenes del slider */
+.slides img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;      /* mostrar toda la imagen SIN recortar */
+  display: none;            /* tu JS pondrá display:block en la activa */
+}
+
+/* Botones del slider (anterior / siguiente) */
+.slider .prev,
+.slider .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;              /* botón más grande */
+  height: 48px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  z-index: 10;
+  padding: 0;               /* que no agregue espacio extra */
+  overflow: visible;        /* no cortar el contenido */
+
+  display: flex;            /* centramos el ícono dentro */
+  align-items: center;
+  justify-content: center;
+
+  font-size: 26px;          /* tamaño del símbolo de flecha */
+  line-height: 1;           /* evita cortes verticales */
+}
+
+/* Flecha izquierda: fuera del borde de la imagen */
+.slider .prev {
+  left: -60px;   /* ajusta si la quieres más cerca/lejos */
+}
+
+/* Flecha derecha: fuera del borde de la imagen */
+.slider .next {
+  right: -60px;
+}
+
+section {
+  padding: 40px 20px;
+  border-bottom: 1px solid #ddd;
+}
+
+section h2 {
+  color: #0077cc;
+}
+
+/* Parametros para la presentación de la sección de Noticias */
+
+.noticias-enlaces {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.noticia {
+  width: 220px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 300px;
+  padding: 10px;
+  box-sizing: border-box;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.noticia img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.noticia p {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+/* Parametros para la presentación de la sección de Recursos */
+
+.recursos-lista {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 60px;
+  overflow-x: auto;
+}
+
+
+.recurso {
+  min-width: 200px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.recurso img {
+  width: 20%;
+  height: auto;
+  border-radius: 8px;
+}
+
+
+/* Parametros para la presentación de la sección de Contacto */
+
+.contacto {
+  padding: 40px 20px;
+  text-align: left;
+}
+
+.contacto h2 {
+  color: #0077cc;
+}
+
+.formulario-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  width: 100%;
+}
+
+.formulario-contacto {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  max-width: 900px;
+}
+
+.columna {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 350px;
+}
+
+.columna input,
+.columna textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+
+input, textarea {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+  width: 100%;
+}
+
+textarea {
+  height: 215px;
+}
+
+
+.botones {
+  width: 100%;
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #0077cc;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+
+button:hover {
+  background-color: #005fa3;
+}
+
+
+button[type="reset"] {
+  background-color: #999;
+}
+
+/* Parametros para la presentación del Footer */
+
+.site-footer {
+  background-color: #f4f4f4;
+  padding: 20px;
+  border-top: 2px solid #ccc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+
+.footer-left h3 {
+  margin: 0;
+  color: #333;
+}
+
+.footer-center {
+  text-align: center;
+  flex: 1;
+}
+
+.footer-right a {
+  margin-left: 10px;
+}
+
+.footer-right img {
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+}
+
+/* Parametros para la presentación del Historias */
+
+.historias {
+  padding: 40px 20px;
+}
+
+.historias h2 {
+  color: #0077cc;
+  margin-bottom: 30px;
+}
+
+.historia {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 40px;
+  align-items: center;
+}
+
+.historia-img {
+  flex: 0 0 20%;
+  display: flex;
+  justify-content: center;
+  align-items: center
+}
+
+.historia-img img {
+  width: 50%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.historia-texto {
+  flex: 0 0 80%;
+}
+
+.historia-texto p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Parametros para la presentación del Géneros */
+
+.titulo-seccion {
+  text-align: left;
+  padding: 20px;
+  font-size: 28px;
+  color: #0077cc;
+}
+
+.subtitulo {
+  text-align: center;
+  font-size: 22px;
+  margin-top: 20px;
+  color: #0077cc;
+}
+
+.descripcion-intro {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.busqueda-genero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 30px 0;
+}
+
+.busqueda-genero label {
+  font-weight: bold;
+}
+
+.busqueda-genero input {
+  padding: 8px;
+  width: 250px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.busqueda-genero button {
+  padding: 8px 16px;
+  background-color: #0077cc;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.bloque-genero {
+  display: flex;
+  gap: 20px;
+  margin: 40px 0;
+  align-items: center;
+}
+
+.genero-imagen {
+  flex: 0 0 30%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.genero-imagen img {
+  width: 80%;
+  max-width: 250px;
+  border-radius: 8px;
+}
+
+.genero-listado {
+  flex: 0 0 70%;
+}
+
+.genero-listado ul {
+  list-style: disc;
+  padding-left: 20px;
+  font-size: 16px;
+}
+
+/* Parametros para la Aplicación de Media Querys */
+
+@media (max-width: 768px) {
+  .main-nav > ul {
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .noticia {
+    width: 100%;
+    height: auto;
+  }
+
+  .formulario-contacto {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .columna {
+    width: 100%;
+  }
+}
+
+/* Parametros para la Aplicación de Accesibilidad */
+
+a:focus, button:focus, input:focus {
+  outline: 3px solid #0077cc;
+  outline-offset: 2px;
+  background-color: #eef6ff;
+}
+
+:root {
+  --link: #0066cc;
+}
+
+p a, li a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+p a:hover, p a:focus,
+li a:hover, li a:focus {
+  text-decoration-thickness: 2px;
+}
+
+/* Parametros para la presentación de Submenú en la navegación principal */
+
+.main-nav > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 15px;
+}
+
+.main-nav li {
+  position: relative;
+}
+
+.submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  list-style: none;
+  margin: 0;
+  padding: 5px 0;
+  min-width: 180px;
+  z-index: 1000;
+}
+
+.submenu li {
+  display: block;
+  padding: 5px 15px;
+  white-space: nowrap;
+}
+
+.submenu li a {
+  display: block;
+  text-decoration: none;
+}
+
+.submenu-visible {
+  display: block;
+}
+
+/* ===========================*/
+/* ===== SLIDER GENERAL ===== */
+/* ===========================*/
+
+/* ==============================*/
+/* ===== BOTONES LATERALES ===== */
+/* ==============================*/
+
+.slider-side {
+  display: flex;
+  align-items: center;
+}
+
+.slider-btn {
+  border: none;
+  padding: 12px 18px;
+  font-size: 26px;
+  background-color: #333;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.slider-btn:hover {
+  background-color: #666;
+}
+
+.slider-side.left {
+  justify-content: flex-start;
+}
+
+.slider-side.right {
+  justify-content: flex-end;
+}
+
+.mensaje-bienvenida {
+  width: 100%;
+  margin: 0 0 20px 0;
+  padding: 10px 0;
+  background-color: #f9f9f9;
+  border-top: 3px solid #0066cc;
+  border-bottom: 3px solid #0066cc;
+}
+
+.selector-idioma {
+  max-width: 1000px;
+  margin: 0 auto 8px auto;
+  padding: 0 15px;
+}
+
+.marquee {
+  width: 100%;
+  overflow: hidden;
+}
+
+.marquee-inner {
+  display: inline-block;
+  white-space: nowrap;
+  padding-left: 100%;
+  animation: marquee-move 15s linear infinite;
+  font-weight: 600;
+}
+
+.marquee-inner:hover,
+.marquee-inner:focus {
+    animation-play-state: paused;
+}
+
+@keyframes marquee-move {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+/* ====================*/
+/* ===== SUBMENÚ ===== */
+/* ====================*/
+
+.main-nav li {
+  position: relative;
+}
+
+.submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  list-style: none;
+  margin: 0;
+  padding: 5px 0;
+  min-width: 180px;
+  z-index: 1000;
+
+  flex-direction: column;
+}
+
+.submenu li {
+  display: block;
+  padding: 5px 15px;
+  white-space: nowrap;
+}
+
+.submenu li a {
+  display: block;
+  text-decoration: none;
+}
+
+.submenu-visible {
+  display: block;
+}
+
+/* Ajuste para del menú adicionando el selector del idioma */
+
+.selector-idioma-nav {
+  margin-left: 25px;
+  margin-right: 25px;
+  display: flex;
+  align-items: center;
+  padding-left: 15px;
+}
+
+.selector-idioma-nav select {
+  padding: 4px 6px;
+  font-size: 14px;
+  border-radius: 4px;
+  border: 1px solid #aaa;
+  cursor: pointer;
+}
+
+/* ===================================================*/
+   /* ====== ESTILO PARA DISPOSITIVOS MÓVILES ====== */
+/*====================================================*/
+
+
+@media (max-width: 768px) {
+
+  .header-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    gap: 8px;
+    padding: 10px 0;
+  }
+
+   .header-left {
+    width: 100%;
+    text-align: center;
+  }
+
+  .header-left h1 {
+    margin: 0;
+    font-size: 24px;
+    text-align: center;
+  }
+
+  body {
+    padding-top: 220px;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    background-color: #c2c2c2;
+    color: #3d3939;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    margin-top: 6px;
+  }
+
+  .main-nav {
+    width: 100%;
+    display: none;
+  }
+
+   .main-nav.active {
+    display: block;
+  }
+
+  .main-nav > ul {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    margin: 10px 0 0 0;
+  }
+
+  .header-right {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    margin-top: 6px;
+  }
+
+  .selector-idioma-nav {
+    margin-left: 0;
+    padding-left: 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .selector-idioma-nav select {
+    margin: 0;
+  }
+
+  .historia {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .historia-img {
+    flex: 0 0 auto;
+    margin-bottom: 10px;
+  }
+
+  .historia-img img {
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+  }
+
+  .historia-texto {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+}
+
+/* Estilos para la página de Recursos */
+.recursos {
+  padding: 40px 20px;
+}
+
+.recursos h2,
+.recursos h3 {
+  color: #0077cc;
+  margin-bottom: 35px;  /* antes 15 o 20 – ahora más espacio */
+}
+
+.tabla-recursos {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 30px;
+  background-color: #ffffff;
+}
+
+.tabla-recursos th,
+.tabla-recursos td {
+  border: 1px solid #dddddd;
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.tabla-recursos th {
+  background-color: #f0f0f0;
+  color: #0077cc;      /* ← color del texto de los encabezados */
+  font-weight: bold;
+/* text-align: center; */
+}
+
+.tabla-recursos audio {
+  width: 180px;
+}
+
+.nota-recursos {
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* Columna "Escuchar" más ancha solo en la tabla de música */
+.tabla-musica td:nth-child(8) {
+  width: 320px;           /* puedes subirlo a 500 si quieres más ancho */
+}
+
+/* Reproductor de audio más grande dentro de la tabla de música */
+.tabla-musica audio {
+  width: 100%;            /* ocupa todo el ancho de la celda */
+  max-width: 320px;       /* mismo valor aprox. que la columna */
+  transform: scale(1.20); /* 1.35 = 135% del tamaño original */
+  transform: scaleY(1.0); /* 1.0 = normal; 1.4 = 40% más alto */
+  transform-origin: left center; /* que crezca hacia la derecha */
+  display: block;
+}
+
+/* Viñeta en los títulos (columna Título) */
+.titulo-recurso {
+  position: relative;
+  padding-left: 14px;   /* espacio para la bolita */
+}
+
+.titulo-recurso::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* Centrar solo la columna "Descargar" de la tabla de Música (columna 8) */
+.tabla-musica th:nth-child(9),
+.tabla-musica td:nth-child(9) {
+  text-align: center;
+}
+
+/* Centrar solo la columna "Ver / Descargar" de la tabla de Partituras (columna 8) */
+.tabla-partituras th:nth-child(8),
+.tabla-partituras td:nth-child(8) {
+  text-align: center;
+}
+
+/* Centrar solo la columna "Descargar" de la tabla de Documentos (columna 5) */
+.tabla-documentos th:nth-child(5),
+.tabla-documentos td:nth-child(5) {
+  text-align: center;
+}
+
+/* Centrar solo la columna "Enlace" (Ver en línea) de la tabla de Videos (columna 4) */
+.tabla-videos th:nth-child(4),
+.tabla-videos td:nth-child(4) {
+
+  text-align: center;
+}
+.tabla-videos td:nth-child(3) {
+  width: 1200px;           /* puedes subirlo a 500 si quieres más ancho */
+}
+
+
+
+/* Estilos para la página Acerca de */
+.acerca {
+  padding: 40px 20px;
+}
+
+.acerca h2 {
+  color: #0077cc;
+  margin-bottom: 35px;  /* mismo truco aquí */
+}
+
+.acerca-datos,
+.acerca-tecnica {
+  background-color: #ffffff;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Centramos el bloque de datos del estudiante */
+.acerca-datos {
+  text-align: center;
+}
+
+.acerca-datos ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0 auto;
+  text-align: center;
+
+}
+
+.acerca-datos li {
+  margin-bottom: 8px;
+}
+
+.recursos .intro-recursos {
+  margin-bottom: 34px;   /* prueba con 24, 32, lo que te guste */
+}
+
+.acerca-datos h3,
+.acerca-tecnica h3 {
+  color: #0077cc;
+}
+
